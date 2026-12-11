@@ -1,3 +1,6 @@
 # myichaelUtils
-Client-side Fabric mod by myichael (DataThorn): chat timestamps and right-click copy for chat messages.
-See docs/plan.md.
+Client-side Fabric mod by myichael for myichael because myichael doesnlt like downloading a ton of mods justbecause they have one feature thats useful
+
+## main featurws rn:
+- chat timestamps
+- right-click copy for chat messages
