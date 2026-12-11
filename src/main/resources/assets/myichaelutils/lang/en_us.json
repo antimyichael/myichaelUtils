@@ -1,0 +1,16 @@
+{
+	"myichaelutils.toast.copied": "Copied to clipboard",
+	"myichaelutils.toast.copied_with_timestamp": "Copied with timestamp",
+	"myichaelutils.config.title": "myichaelUtils",
+	"myichaelutils.config.timestamps": "Timestamps",
+	"myichaelutils.config.format": "Format",
+	"myichaelutils.config.format.24h": "24-hour",
+	"myichaelutils.config.format.24h_seconds": "24-hour + seconds",
+	"myichaelutils.config.format.12h": "12-hour",
+	"myichaelutils.config.format.12h_ampm": "12-hour AM/PM",
+	"myichaelutils.config.format.custom": "Custom",
+	"myichaelutils.config.pattern": "Custom pattern",
+	"myichaelutils.config.pattern.hint": "e.g. hh:mm:ss a",
+	"myichaelutils.config.preview": "Preview: %s",
+	"myichaelutils.config.invalid": "Invalid pattern"
+}
