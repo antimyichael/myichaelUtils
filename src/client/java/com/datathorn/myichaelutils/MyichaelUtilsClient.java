@@ -9,7 +9,6 @@ import net.minecraft.client.multiplayer.chat.GuiMessage;
 import net.minecraft.network.chat.Component;
 
 public class MyichaelUtilsClient implements net.fabricmc.api.ClientModInitializer {
-	// Read reflectively: javac inlines the constant, and 26.3 renumbered the buttons (right = 1 on 26.2, 3 on 26.3).
 	private static final int MOUSE_BUTTON_RIGHT = readRightButton();
 	private static final SystemToast.SystemToastId COPY_TOAST = new SystemToast.SystemToastId();
 
@@ -24,6 +23,7 @@ public class MyichaelUtilsClient implements net.fabricmc.api.ClientModInitialize
 	@Override
 	public void onInitializeClient() {
 		ModConfig.load();
+		VanityCommand.register();
 		ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
 			if (screen instanceof ChatScreen chatScreen) {
 				ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> {

@@ -23,7 +23,6 @@ import org.joml.Matrix3x2f;
 public final class ChatStamps {
 	public record Stamp(Component original, LocalTime time) {}
 
-	// Weak keys compare by identity, and entries clear when vanilla drops the message.
 	private static final Map<Component, Stamp> STAMPS = new MapMaker().weakKeys().makeMap();
 
 	private ChatStamps() {
@@ -31,9 +30,10 @@ public final class ChatStamps {
 
 	public static Component stampIncoming(Component original) {
 		LocalTime time = LocalTime.now();
+		Component display = VanityNames.apply(original);
 		Component shown = ModConfig.INSTANCE.timestamps
-				? Component.empty().append(Component.literal(TimeFormats.stamp(time, ModConfig.formatter)).withStyle(ChatFormatting.GRAY)).append(original)
-				: original;
+				? Component.empty().append(Component.literal(TimeFormats.stamp(time, ModConfig.formatter)).withStyle(ChatFormatting.GRAY)).append(display)
+				: display;
 		STAMPS.put(shown, new Stamp(original, time));
 		return shown;
 	}
@@ -42,7 +42,6 @@ public final class ChatStamps {
 		return STAMPS.get(shown);
 	}
 
-	// The message under the cursor, or null if the cursor is not on a chat line.
 	public static GuiMessage messageAt(ChatScreen screen, int mouseX, int mouseY) {
 		Minecraft mc = Minecraft.getInstance();
 		ChatComponent chat = mc.gui.hud.getChat();
@@ -59,7 +58,6 @@ public final class ChatStamps {
 		return null;
 	}
 
-	// getPlainText drops legacy § codes the same way the font renderer does; getString() would keep them.
 	public static String copyText(GuiMessage message, boolean withStamp) {
 		Stamp stamp = get(message.content());
 		if (stamp == null) {
@@ -69,7 +67,6 @@ public final class ChatStamps {
 		return withStamp ? TimeFormats.stamp(stamp.time(), ModConfig.formatter) + plain : plain;
 	}
 
-	// Copy of vanilla's ClickableStyleFinder, without the click/insertion filter: it records the line under the cursor.
 	private static final class LineFinder implements ActiveTextCollector {
 		private final Font font;
 		private final int testX;

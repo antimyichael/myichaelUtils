@@ -18,7 +18,6 @@ public class ConfigScreen extends Screen {
 	private static final int TEXT_INVALID = 0xFFFF5555;
 
 	private final Screen parent;
-	// Kept in fields so init() can rebuild the widgets on resize without losing the edits.
 	private boolean timestamps;
 	private String choice;
 	private String pattern;
@@ -64,7 +63,7 @@ public class ConfigScreen extends Screen {
 		this.patternBox.setMaxLength(64);
 		this.patternBox.setHint(Component.translatable("myichaelutils.config.pattern.hint"));
 		this.patternBox.setValue(this.pattern);
-		this.pattern = this.patternBox.getValue(); // setValue truncates to max length; keep the field in sync
+		this.pattern = this.patternBox.getValue();
 		this.patternBox.setResponder(value -> {
 			this.pattern = value;
 			this.refresh();
@@ -73,12 +72,16 @@ public class ConfigScreen extends Screen {
 
 		this.preview = this.addRenderableWidget(new StringWidget(x, y + 72, 200, this.font.lineHeight, Component.empty(), this.font));
 
+		this.addRenderableWidget(Button.builder(Component.translatable("myichaelutils.config.vanity_button"), button ->
+			this.minecraft.gui.setScreen(new VanityNamesScreen(this)))
+			.bounds(x, y + 92, 200, 20).build());
+
 		this.done = this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> {
 			ModConfig.apply(this.timestamps, this.currentFormat());
 			this.onClose();
-		}).bounds(x, y + 96, 98, 20).build());
+		}).bounds(x, y + 116, 98, 20).build());
 		this.addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, button -> this.onClose())
-			.bounds(x + 102, y + 96, 98, 20).build());
+			.bounds(x + 102, y + 116, 98, 20).build());
 
 		this.refresh();
 	}
